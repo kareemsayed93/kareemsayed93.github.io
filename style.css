@@ -73,6 +73,7 @@ body { background: var(--ks-ground); }
 .ks-nav a:first-child { background: var(--ks-gold); border-color: var(--ks-gold); color: #14200f; font-weight: 600; }
 
 /* Hero */
+.ks-hero .ks-portrait { margin: 0 0 12px; }
 .ks-hero {
     position: relative;
     display: flex;
