@@ -1,0 +1,23 @@
+{
+  "name": "كريم سيد — منشد وقارئ",
+  "short_name": "كريم سيد",
+  "description": "منشد وقارئ قرآن مصري، ومونتير فيديو وموشن. الإنشاد والتلاوة، والمونتاج والموشن، في مكان واحد.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBFAF6",
+  "theme_color": "#15201B",
+  "categories": ["music", "entertainment", "portfolio"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "الإنشاد والتلاوة", "short_name": "الإنشاد", "url": "/recitation/" },
+    { "name": "الشغل", "short_name": "الشغل", "url": "/work/" }
+  ]
+}
