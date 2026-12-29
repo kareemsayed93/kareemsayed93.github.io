@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  var isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+
   /* ---------- sticky header shadow ---------- */
   var head = document.querySelector('.site-head');
   if (head) {
@@ -123,6 +125,216 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
+
+  /* ---------- الوضع الليلي / النهاري ---------- */
+  var root = document.documentElement;
+  var themeBtns = document.querySelectorAll('[data-theme-toggle]');
+  var THEME_KEY = 'ks-theme';
+
+  function storedTheme() {
+    try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+  }
+  function paintTheme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      b.setAttribute('aria-label', isEn ? (dark ? 'Light mode' : 'Dark mode') : (dark ? 'الوضع النهاري' : 'الوضع الليلي'));
+      b.setAttribute('title', isEn ? (dark ? 'Light mode' : 'Dark mode') : (dark ? 'الوضع النهاري' : 'الوضع الليلي'));
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0C1512' : '#15201B');
+  }
+  if (!root.getAttribute('data-theme')) {
+    var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme', storedTheme() || (sysDark ? 'dark' : 'light'));
+  }
+  paintTheme();
+  themeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      paintTheme();
+    });
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSys = function (e) {
+      if (storedTheme()) return; // المستخدم اختار بنفسه، فكلامه هو الأول
+      root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+      paintTheme();
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSys);
+    else if (mq.addListener) mq.addListener(onSys);
+  }
+
+  /* ---------- المشغّل اللي تحت الصفحة ---------- */
+  var TRACKS = {
+    nashid: { id: 'H7fo5GE4DGk', title: isEn ? 'Zekrena · nasheed' : 'ذكرينا · إنشودة' },
+    quran: { id: '-LNJ652iHBg', title: isEn ? 'Recitation · Surah Al-Infitar' : 'تلاوة · سورة الانفطار' }
+  };
+  var mini = document.getElementById('mini');
+  var miniFrame = document.getElementById('mini-frame');
+  var miniTitle = document.getElementById('mini-title');
+
+  function openMini(key, label) {
+    var t = TRACKS[key];
+    if (!t || !mini || !miniFrame) return;
+    mini.hidden = false;
+    if (miniTitle) miniTitle.textContent = label || t.title;
+    miniFrame.innerHTML =
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + t.id +
+      '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + (label || t.title) +
+      '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  }
+  function closeMini() {
+    if (!mini || !miniFrame) return;
+    mini.hidden = true;
+    miniFrame.innerHTML = '';
+  }
+  document.querySelectorAll('[data-listen]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.listen-card');
+      var h = card ? card.querySelector('h3') : null;
+      openMini(btn.getAttribute('data-listen'), h ? h.textContent.trim() : '');
+    });
+  });
+  var miniClose = document.querySelector('[data-mini-close]');
+  if (miniClose) miniClose.addEventListener('click', closeMini);
+
+  /* ---------- الحجز: mailto من غير أي سيرفر ---------- */
+  var bookModal = document.getElementById('book');
+  var lastFocus = null;
+
+  function openBook() {
+    if (!bookModal) return;
+    lastFocus = document.activeElement;
+    bookModal.hidden = false;
+    document.body.classList.add('no-scroll');
+    var first = bookModal.querySelector('input, select, textarea, button');
+    if (first) first.focus();
+  }
+  function closeBook() {
+    if (!bookModal) return;
+    bookModal.hidden = true;
+    document.body.classList.remove('no-scroll');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-book]').forEach(function (b) {
+    b.addEventListener('click', openBook);
+  });
+  document.querySelectorAll('[data-book-close]').forEach(function (b) {
+    b.addEventListener('click', closeBook);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (bookModal && !bookModal.hidden) closeBook();
+    else closeMini();
+  });
+
+  var bookForm = document.getElementById('book-form');
+  if (bookForm) {
+    bookForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var to = bookForm.getAttribute('data-mail');
+      var d = new FormData(bookForm);
+      var name = (d.get('name') || '').toString().trim();
+      var date = (d.get('date') || '').toString();
+      var type = (d.get('type') || '').toString();
+      var msg = (d.get('msg') || '').toString().trim();
+      var subject = isEn
+        ? 'Booking request — ' + (type || 'event') + ' — ' + date
+        : 'طلب حجز — ' + (type || 'مناسبة') + ' — ' + date;
+      var body = isEn
+        ? 'Name: ' + name + '\nEvent: ' + type + '\nDate: ' + date + '\n\n' + msg
+        : 'الاسم: ' + name + '\nالمناسبة: ' + type + '\nالتاريخ: ' + date + '\n\n' + msg;
+      window.location.href = 'mailto:' + to +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+    });
+  }
+
+  /* ---------- المشاركة ---------- */
+  document.querySelectorAll('[data-share]').forEach(function (box) {
+    var url = box.getAttribute('data-url') || window.location.href;
+    var text = box.getAttribute('data-text') || document.title;
+    box.querySelectorAll('[data-share-to]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var kind = btn.getAttribute('data-share-to');
+        if (kind === 'copy') {
+          var original = btn.getAttribute('data-label') || btn.textContent;
+          var done = function () {
+            btn.classList.add('is-done');
+            btn.textContent = isEn ? 'Copied ✓' : 'اتنسخ ✓';
+            setTimeout(function () {
+              btn.classList.remove('is-done');
+              btn.textContent = original;
+            }, 1800);
+          };
+          var fallback = function () {
+            var ta = document.createElement('textarea');
+            ta.value = url;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, fallback);
+          } else {
+            fallback();
+          }
+          return;
+        }
+        var shareUrl = kind === 'wa'
+          ? 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url)
+          : 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+        window.open(shareUrl, '_blank', 'noopener');
+      });
+    });
+  });
+
+  /* ---------- معاينة فيديو قصيرة على البلاطات (ديسكتوب بس) ---------- */
+  var canHover = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canHover && !reduceMotion && window.innerWidth >= 900) {
+    document.querySelectorAll('[data-preview]').forEach(function (tile) {
+      var thumb = tile.querySelector('.thumb');
+      var id = tile.getAttribute('data-preview');
+      if (!thumb || !id) return;
+      var timer = null;
+      var box = null;
+
+      tile.addEventListener('mouseenter', function () {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (!box) {
+            box = document.createElement('span');
+            box.className = 'tile-preview';
+            box.innerHTML =
+              '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+              '?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&loop=1&playlist=' + id +
+              '" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media; picture-in-picture"></iframe>';
+            thumb.appendChild(box);
+          }
+          requestAnimationFrame(function () { if (box) box.classList.add('is-on'); });
+        }, 280);
+      });
+
+      tile.addEventListener('mouseleave', function () {
+        if (timer) clearTimeout(timer);
+        if (!box) return;
+        box.classList.remove('is-on');
+        var dying = box;
+        box = null;
+        setTimeout(function () { if (dying && dying.parentNode) dying.parentNode.removeChild(dying); }, 320);
+      });
     });
   }
 })();

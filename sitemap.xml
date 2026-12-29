@@ -3,4 +3,6 @@
   <url><loc>https://kareemsayed93.github.io/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://kareemsayed93.github.io/work/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kareemsayed93.github.io/recitation/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kareemsayed93.github.io/seerah/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kareemsayed93.github.io/en/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

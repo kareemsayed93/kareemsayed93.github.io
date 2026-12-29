@@ -15,9 +15,12 @@
 <meta property="og:description" content="أعمالي في الإنشاد والتلاوة، وشغلي في المونتاج والموشن، في مكان واحد.">
 <meta property="og:image" content="/img/portrait.jpg">
 <meta property="og:type" content="website">
+<link rel="alternate" hreflang="ar" href="https://kareemsayed93.github.io/">
+<link rel="alternate" hreflang="en" href="https://kareemsayed93.github.io/en/">
 <link rel="preload" href="/fonts/naskh-400.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/fonts/aref-ruqaa-700-ar.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
+<script>(function(){try{var s=localStorage.getItem("ks-theme");var d=s?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",d);}catch(e){}})()</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -33,10 +36,17 @@
       <a href="/work/">الشغل</a>
       <a href="/recitation/">الإنشاد والتلاوة</a>
     </nav>
-    <a class="head-cta" href="mailto:karemelsaiad93@gmail.com">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-      تواصل
-    </a>
+    <div class="head-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="الوضع الليلي" aria-pressed="false">
+        <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      </button>
+      <a class="lang-btn" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="head-cta" href="mailto:karemelsaiad93@gmail.com">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+        تواصل
+      </a>
+    </div>
   </div>
 </header>
 
@@ -55,6 +65,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           </a>
           <a class="btn btn--quiet" href="/recitation/">الإنشاد والتلاوة</a>
+          <button class="btn btn--quiet" type="button" data-book>احجزني لمناسبة</button>
           <button class="btn btn--quiet install" type="button" data-install>ثبّت الموقع كتطبيق</button>
         </div>
         <div class="hero-facts">
@@ -74,6 +85,38 @@
   </section>
 
   <hr class="hr">
+
+  <section class="section" id="listen">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Listen</p>
+          <h2>اسمعني</h2>
+          <p>دوس تشغيل على أي واحدة، وشريط صغير هيفضل تحت وأنت بتكمّل الصفحة.</p>
+        </div>
+      </div>
+      <div class="listen-grid">
+        <article class="listen-card">
+          <span class="tag" dir="ltr">Nashid</span>
+          <h3>ذكرينا</h3>
+          <p>إنشودة · كلمات: ياسر السليّم · ألحان: موسى العميرة</p>
+          <button class="btn btn--gold" type="button" data-listen="nashid">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            شغّل النشيد
+          </button>
+        </article>
+        <article class="listen-card">
+          <span class="tag" dir="ltr">Quran</span>
+          <h3>تلاوة · سورة الانفطار</h3>
+          <p>من الآية ١٣ إلى ١٩ · نص عثماني متزامن مع الصوت</p>
+          <button class="btn btn--solid" type="button" data-listen="quran">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            شغّل التلاوة
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="paths">
     <div class="wrap">
@@ -129,7 +172,7 @@
             <p>فيلم قصير بأربع سطور · 19.84 ثانية · عمودي</p>
           </span>
         </a>
-        <a class="work-tile reveal" href="/work/#p2">
+        <a class="work-tile reveal" href="/work/#p2" data-preview="GVV6eUbYwsA">
           <span class="thumb"><img src="/img/seerah-1.jpg" alt="السيرة النبوية في دقيقة" loading="lazy"></span>
           <span class="body">
             <span class="meta" dir="ltr">02 · Shorts series</span>
@@ -137,7 +180,7 @@
             <p>سلسلة شورتس عمودية · مشاهد متحركة · بدون تجسيد</p>
           </span>
         </a>
-        <a class="work-tile reveal" href="/work/#p3">
+        <a class="work-tile reveal" href="/work/#p3" data-preview="-LNJ652iHBg">
           <span class="thumb"><img src="/img/infitar-1319.jpg" alt="سورة الانفطار" loading="lazy"></span>
           <span class="body">
             <span class="meta" dir="ltr">03 · Quran</span>
@@ -153,6 +196,47 @@
             <p>تصميم أغلفة · عمودي 9:16 · خط عربي</p>
           </span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="latest">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Latest</p>
+          <h2>آخر الحلقات</h2>
+          <p>آخر ٦ فيديوهات على القناة، والصفحة بتحدّثهم لوحدها كل يوم.</p>
+        </div>
+        <a class="btn btn--quiet" href="/seerah/">كل حلقات السيرة</a>
+      </div>
+      <div class="latest-grid">
+<!-- LATEST:START -->
+        <article class="latest-card">
+          <div class="player vertical" data-video="RkMvTwB8_o8" data-poster="https://i.ytimg.com/vi/RkMvTwB8_o8/oar2.jpg" data-title="الحلقة ٢٠: كيف بدأ تعذيب المسلمين"></div>
+          <h3>الحلقة ٢٠: كيف بدأ تعذيب المسلمين</h3>
+        </article>
+        <article class="latest-card">
+          <div class="player vertical" data-video="9wl1v0J-G2w" data-poster="https://i.ytimg.com/vi/9wl1v0J-G2w/oar2.jpg" data-title="الحلقة ١٩: أساليب قريش في مواجهة الدعوة"></div>
+          <h3>الحلقة ١٩: أساليب قريش في مواجهة الدعوة</h3>
+        </article>
+        <article class="latest-card">
+          <div class="player vertical" data-video="9qyPGPfXMIs" data-poster="https://i.ytimg.com/vi/9qyPGPfXMIs/oar2.jpg" data-title="الحلقة ١٨: ماذا تقول قريش عن محمد ﷺ؟"></div>
+          <h3>الحلقة ١٨: ماذا تقول قريش عن محمد ﷺ؟</h3>
+        </article>
+        <article class="latest-card">
+          <div class="player vertical" data-video="sdPGJQlvCWQ" data-poster="https://i.ytimg.com/vi/sdPGJQlvCWQ/oar2.jpg" data-title="الحلقة ١٧: وفد قريش إلى أبي طالب"></div>
+          <h3>الحلقة ١٧: وفد قريش إلى أبي طالب</h3>
+        </article>
+        <article class="latest-card">
+          <div class="player vertical" data-video="BaaOYJcr_hQ" data-poster="https://i.ytimg.com/vi/BaaOYJcr_hQ/oar2.jpg" data-title="الحلقة ١٦: الصدع بالحق"></div>
+          <h3>الحلقة ١٦: الصدع بالحق</h3>
+        </article>
+        <article class="latest-card">
+          <div class="player vertical" data-video="HwxhCULOhd8" data-poster="https://i.ytimg.com/vi/HwxhCULOhd8/oar2.jpg" data-title="الحلقة ١٥: على جبل الصفا"></div>
+          <h3>الحلقة ١٥: على جبل الصفا</h3>
+        </article>
+      <!-- LATEST:END -->
       </div>
     </div>
   </section>
@@ -194,7 +278,8 @@
           <p>أو لشغل مونتاج وموشن، ابعت على الإيميل.</p>
         </div>
         <div class="actions">
-          <a class="btn btn--gold" href="mailto:karemelsaiad93@gmail.com">karemelsaiad93@gmail.com</a>
+          <button class="btn btn--gold" type="button" data-book>احجزني لمناسبة</button>
+          <a class="btn btn--quiet" style="color:#F6F1E4;border-color:rgba(246,241,228,.3)" href="mailto:karemelsaiad93@gmail.com">karemelsaiad93@gmail.com</a>
         </div>
       </div>
     </div>
@@ -209,9 +294,51 @@
       <a href="/">الرئيسية</a>
       <a href="/work/">الشغل</a>
       <a href="/recitation/">الإنشاد والتلاوة</a>
+      <a href="/seerah/">السيرة</a>
+      <a href="/en/" hreflang="en" lang="en">English</a>
     </nav>
   </div>
 </footer>
+
+<div class="mini" id="mini" hidden>
+  <div class="mini-head">
+    <span class="mini-title" id="mini-title">ذكرينا · إنشودة</span>
+    <button class="mini-close" type="button" data-mini-close aria-label="اقفل المشغل">×</button>
+  </div>
+  <div class="mini-frame" id="mini-frame"></div>
+</div>
+
+<div class="modal" id="book" hidden>
+  <div class="modal-back" data-book-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="book-title">
+    <button class="modal-x" type="button" data-book-close aria-label="اقفل">×</button>
+    <h2 id="book-title">احجزني لمناسبة</h2>
+    <p class="modal-lead">اكتب التفاصيل، والزرار هيفتح بريدك والرسالة مكتوبة وجاهزة.</p>
+    <form id="book-form" data-mail="karemelsaiad93@gmail.com">
+      <label>الاسم
+        <input name="name" type="text" required autocomplete="name">
+      </label>
+      <label>تاريخ المناسبة
+        <input name="date" type="date" required>
+      </label>
+      <label>نوع المناسبة
+        <select name="type">
+          <option>فرح</option>
+          <option>خطوبة</option>
+          <option>مؤتمر</option>
+          <option>مناسبة في مسجد</option>
+          <option>جلسة تسجيل</option>
+          <option>حاجة تانية</option>
+        </select>
+      </label>
+      <label>رسالة
+        <textarea name="msg" rows="3" placeholder="المكان، الوقت، عدد الناس، وأي تفاصيل تانية."></textarea>
+      </label>
+      <button class="btn btn--gold" type="submit">افتح الإيميل وابعت</button>
+      <p class="modal-hint">مفيش سيرفر ولا خدمة نماذج: بريدك هو اللي هيفتح بالرسالة جاهزة.</p>
+    </form>
+  </div>
+</div>
 
 <script src="/app.js" defer></script>
 </body>

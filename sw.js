@@ -1,9 +1,11 @@
 /* كريم سيد — service worker */
-const CACHE = 'ks-v1';
+const CACHE = 'ks-v2';
 const CORE = [
   '/',
   '/work/',
   '/recitation/',
+  '/seerah/',
+  '/en/',
   '/style.css',
   '/app.js',
   '/manifest.webmanifest',
