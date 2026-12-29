@@ -113,7 +113,7 @@ h1,h2,h3{font-family:'Ruqaa','Naskh',serif;font-weight:700;color:var(--ink);marg
 .hero-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero-copy{order:1}
 .hero-media{order:2;position:relative}
-.hero h1{font-size:clamp(52px,8vw,96px);letter-spacing:-.5px;line-height:1.08;margin:0 0 10px}
+.hero h1{font-size:clamp(46px,7vw,82px);letter-spacing:0;word-spacing:.16em;line-height:1.14;margin:0 0 10px}
 .hero .kicker{
   font-family:'Garamond',serif;font-size:clamp(15px,1.6vw,19px);letter-spacing:.06em;color:var(--ink);
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;
