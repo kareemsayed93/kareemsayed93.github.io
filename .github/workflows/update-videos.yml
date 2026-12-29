@@ -1,0 +1,38 @@
+name: تحديث آخر الحلقات
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # كل يوم 04:00 UTC = 06:00 القاهرة
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: اسحب آخر فيديوهات القناة من RSS وحدّث الصفحات
+        run: python3 scripts/update_videos.py
+
+      - name: ارفع التغيير لو فيه جديد
+        run: |
+          if git diff --quiet; then
+            echo "مفيش جديد."
+            exit 0
+          fi
+          git config user.name "site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "تحديث آخر الحلقات من قناة يوتيوب"
+          git push
