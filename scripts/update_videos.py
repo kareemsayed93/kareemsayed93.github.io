@@ -103,7 +103,7 @@ def replace_block(html, name, inner):
     start = "<!-- %s:START -->" % name
     end = "<!-- %s:END -->" % name
     if start not in html or end not in html:
-        print("!! markers %s not found" % name, file=sys.stderr)
+        # الصفحة دي مابقاش فيها البلوك (زي الرئيسية بعد ما اتغيّرت لكارت واحد)
         return html, False
     head, rest = html.split(start, 1)
     _, tail = rest.split(end, 1)
