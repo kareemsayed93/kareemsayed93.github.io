@@ -172,8 +172,9 @@
 
   /* ---------- المشغّل اللي تحت الصفحة ---------- */
   var TRACKS = {
-    nashid: { id: 'H7fo5GE4DGk', title: isEn ? 'Zekrena · nasheed' : 'ذكرينا · إنشودة' },
-    quran: { id: '-LNJ652iHBg', title: isEn ? 'Recitation · Surah Al-Infitar' : 'تلاوة · سورة الانفطار' }
+    // التشغيل من يوتيوب، وده مكتوب في شريط المشغّل نفسه
+    nashid: { id: 'H7fo5GE4DGk', title: isEn ? 'Zekrena · nasheed · YouTube' : 'ذكرينا · إنشودة · يوتيوب' },
+    quran: { id: '-LNJ652iHBg', title: isEn ? 'Recitation · Al-Infitar · YouTube' : 'تلاوة · سورة الانفطار · يوتيوب' }
   };
   var mini = document.getElementById('mini');
   var miniFrame = document.getElementById('mini-frame');
