@@ -113,7 +113,7 @@ h1,h2,h3{font-family:'Ruqaa','Naskh',serif;font-weight:700;color:var(--ink);marg
 .hero-in{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero-copy{order:1}
 .hero-media{order:2;position:relative}
-.hero h1{font-size:clamp(46px,7vw,82px);letter-spacing:0;word-spacing:.16em;line-height:1.14;margin:0 0 10px}
+.hero h1{font-family:'Naskh',serif;font-weight:700;font-size:clamp(46px,7vw,76px);letter-spacing:0;line-height:1.25;margin:0 0 10px}
 .hero .kicker{
   font-family:'Garamond',serif;font-size:clamp(15px,1.6vw,19px);letter-spacing:.06em;color:var(--ink);
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;
@@ -450,7 +450,7 @@ html[dir="ltr"] body{font-family:'Garamond','Naskh',system-ui,-apple-system,'Seg
 html[dir="ltr"] h1,html[dir="ltr"] h2,html[dir="ltr"] h3{
   font-family:'Garamond',serif;font-weight:600;letter-spacing:-.012em;line-height:1.2;
 }
-html[dir="ltr"] .hero h1{letter-spacing:-.03em;line-height:1.02}
+html[dir="ltr"] .hero h1{font-family:'Naskh',serif;font-weight:700;letter-spacing:0;line-height:1.25}
 html[dir="ltr"] .brand-ar{font-family:'Garamond',serif;font-size:23px;letter-spacing:0;font-weight:600}
 html[dir="ltr"] .brand-lat{font-family:'Naskh',sans-serif;font-size:14px;letter-spacing:0;text-transform:none}
 html[dir="ltr"] .row-title{font-family:'Garamond',serif;font-size:19px}
